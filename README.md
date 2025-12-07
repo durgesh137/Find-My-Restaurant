@@ -1,70 +1,270 @@
-# Find-My-Restaurant
-Backend of Find My Restaurant
-1. Connect with mongodb
--> initialize the project with npm init -y
--> install dependencies express and mongoose, express node.js framework, mongoose is odm tool to connect with mongodb
--> server.config for PORT numbers
--> db.config for database url
--> server.js comprises logic to communicate with database and requests
+# Find My Restaurant 🍽️
 
-COMMIT 1, database connection done
+A comprehensive RESTful API backend service for restaurant management built with Node.js, Express, and MongoDB. This application provides complete CRUD operations for restaurant data with built-in validation, filtering, and search capabilities.
 
-2. Creating Restaurant schema and add Restaurant 
-->restaurant.model.js created in models
--> restaurant.controller.js created in controller folder to perform CRUD operation on restaurant collection
--> restaurant.validator.js, a middleware to validate the requests, prior going to controller
--> index.js within routes folder, to routes requests to respective middlewares and controllers
--> plug index.js in server.js to navigate the request to routes
--> for interconversion of json request to js object and vice-versa use body-parser for that, dependency is installed
+[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](https://opensource.org/licenses/ISC)
+[![Node.js](https://img.shields.io/badge/Node.js-43853D?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Express.js](https://img.shields.io/badge/Express.js-404D59)](https://expressjs.com/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
 
-STATUS CODES USED
-=================
-HttpStatus.OK - 200: This will be used if the request made by the user results in a successful response and the user gets what he wants.
+## 📋 Table of Contents
 
-HttpStatus.BAD_REQUEST - 500: This will be used if the server doesn’t understand the request due to invalid syntax or an internal error.
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [API Endpoints](#-api-endpoints)
+- [Data Model](#-data-model)
+- [Status Codes](#-status-codes)
+- [Development Timeline](#-development-timeline)
+- [Contributing](#-contributing)
+- [License](#-license)
 
-COMMIT 2 Add Restaurant done, fields validated as well, REST API Endpoints-I
+## ✨ Features
 
-3. Get all restaurants detail
--> no middleware requirement
--> getAllRestaurants added in restaurant.controller.js, returns the response when no restaurant exists, and even when restaurants are there, with 200 status, otherwise returns 500 error
+- **Complete CRUD Operations**: Create, Read, Update, and Delete restaurant records
+- **Advanced Filtering**: Search restaurants by category, rating, and ID
+- **Request Validation**: Middleware-based validation for data integrity
+- **Category Management**: Retrieve all available restaurant categories
+- **Rating-based Search**: Find restaurants with minimum rating thresholds
+- **RESTful Architecture**: Clean and intuitive API design
+- **MongoDB Integration**: Efficient data storage with Mongoose ODM
+- **Error Handling**: Comprehensive error responses with appropriate HTTP status codes
 
-COMMIT 3 Get ALL Restaurants done, REST API Endpoints-II
+## 🛠 Tech Stack
 
-4. Get Restaurant categories, 
--> here category is read from request parameter as req.params.category
--> Further Restaurant.find({category : req.params.category}) , finds all restaurant for the specified category
--> further 200 OK is returned if any restaurant for given category is found or not.
--> in case any error occurs then 500 code is returned.
+| Technology | Purpose |
+|------------|---------|
+| **Node.js** | JavaScript runtime environment |
+| **Express.js** | Web application framework |
+| **MongoDB** | NoSQL database for data persistence |
+| **Mongoose** | ODM (Object Data Modeling) library |
+| **body-parser** | Middleware for parsing JSON requests |
 
-5. Get details of particular based on specified restaurant id
--> the document having specified id is found using findById having id as req.params.id.
--> the response is given then 404 if restaurant not found for that id, otherwise 200 ok is returned.
+## 📁 Project Structure
 
-6. Get all restaurants having rating more than or equal to specified rating value
--> All restaurants having atleast specified rating is found using find, ie,  
-const restaurants = await Restaurant.find({
-    rating : {$gte : req.params.ratingValue}
-})
--> further response is given, for empty as well 200 is returned, for some error 500 is returned
+```
+Find-My-Restaurant/
+├── configs/
+│   ├── db.config.js              # MongoDB connection configuration
+│   └── server.config.js          # Server port and settings
+├── controllers/
+│   └── restaurant.controller.js  # Business logic for CRUD operations
+├── middlewares/
+│   └── restaurant.validator.js   # Request validation middleware
+├── models/
+│   └── restaurant.model.js       # Restaurant schema definition
+├── routes/
+│   └── index.js                  # API route definitions
+├── utils/
+│   └── defaults.utils.js         # Utility functions and defaults
+├── server.js                     # Application entry point
+├── package.json                  # Project dependencies and scripts
+└── README.md                     # Project documentation
+```
 
-COMMIT 4, REST API Endpoints-III done, GET /api/restaurant/categories, GET /api/restaurant/categories/categoryName, GET /api/restaurant/id, GET /api/restaurant/rating/ratingValue DONE
+## 🚀 Getting Started
 
-7. Put + update restaurant detail based on id
--> updation details are first validates in restaurant.validator, checkRestaurantUpdationDetails does this
--> updateRestaurant in restaurant.controller updates the restaurant
+### Prerequisites
 
-8. Delete restaurant having specified id
--> deleteRestaurant method in restaurant.controller deletes the restaurant from restaurant collection
--> First restaurant for the given id is fetched
--> If invalid, then corresponding response with message is returned.
--> If valid then post response is prepared prior to deletion the document
--> further that restaurant is deleted and response is given.
--> if any error occurs then 500 status code with message is returned.
+Before running this application, ensure you have:
 
-9. Delete all restaurants present in restaurants collection
--> all restaurants documents are deleted using deleteMany as
-await Restaurant.deleteMany();
--> in case any restaurant does not exist even 200 ok response is returned
+- **Node.js** (v14 or higher) installed
+- **MongoDB** instance running (local or cloud)
+- **npm** or **yarn** package manager
 
-COMMIT 5, REST API Endpoints-IV done, update, delete a restaurant, and delete all restaurants in one go, are done 
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/durgesh137/Find-My-Restaurant.git
+   cd Find-My-Restaurant
+   ```
+
+2. **Initialize the project** (if not already done)
+   ```bash
+   npm init -y
+   ```
+
+3. **Install dependencies**
+   ```bash
+   npm install express mongoose body-parser
+   ```
+
+4. **Configure the application**
+   
+   Update the configuration files:
+   - **`configs/db.config.js`**: Set your MongoDB connection URL
+   - **`configs/server.config.js`**: Set your desired PORT number
+
+5. **Start the server**
+   ```bash
+   npm start
+   ```
+   or
+   ```bash
+   node server.js
+   ```
+
+The server will start and connect to MongoDB. You should see:
+```
+Server started on the port no : <PORT>
+Connected to database
+```
+
+## 📡 API Endpoints
+
+All endpoints are prefixed with `/findMyRestaurant/api/restaurant`
+
+### 1. Create a New Restaurant
+- **Method**: `POST`
+- **Endpoint**: `/findMyRestaurant/api/restaurant/add`
+- **Description**: Creates a new restaurant with validated fields
+- **Request Body**:
+  ```json
+  {
+    "name": "Restaurant Name",
+    "description": "Restaurant description",
+    "category": "Italian",
+    "imageURL": "https://example.com/image.jpg",
+    "location": "123 Main St, City",
+    "phone": "+1234567890",
+    "rating": 4.5
+  }
+  ```
+- **Response**: `200 OK` with created restaurant data
+
+### 2. Get All Restaurants
+- **Method**: `GET`
+- **Endpoint**: `/findMyRestaurant/api/restaurant/`
+- **Description**: Retrieves all restaurants from the database
+- **Response**: `200 OK` with array of restaurant objects
+
+### 3. Get All Restaurant Categories
+- **Method**: `GET`
+- **Endpoint**: `/findMyRestaurant/api/restaurant/categories`
+- **Description**: Returns all unique restaurant categories
+- **Response**: `200 OK` with array of category names
+
+### 4. Get Restaurants by Category
+- **Method**: `GET`
+- **Endpoint**: `/findMyRestaurant/api/restaurant/categories/:category`
+- **Description**: Returns all restaurants of a specific category
+- **Example**: `/findMyRestaurant/api/restaurant/categories/Italian`
+- **Response**: `200 OK` with filtered restaurant array
+
+### 5. Get Restaurant by ID
+- **Method**: `GET`
+- **Endpoint**: `/findMyRestaurant/api/restaurant/:id`
+- **Description**: Retrieves a specific restaurant by its MongoDB ObjectId
+- **Response**: 
+  - `200 OK` with restaurant data
+  - `404 Not Found` if restaurant doesn't exist
+
+### 6. Get Restaurants by Minimum Rating
+- **Method**: `GET`
+- **Endpoint**: `/findMyRestaurant/api/restaurant/rating/:ratingValue`
+- **Description**: Returns restaurants with rating >= specified value
+- **Example**: `/findMyRestaurant/api/restaurant/rating/4.0`
+- **Response**: `200 OK` with filtered restaurant array
+
+### 7. Update Restaurant
+- **Method**: `PUT`
+- **Endpoint**: `/findMyRestaurant/api/restaurant/:id`
+- **Description**: Updates restaurant details with validation
+- **Request Body**: Partial or complete restaurant object
+- **Response**: `200 OK` with updated restaurant data
+
+### 8. Delete Restaurant by ID
+- **Method**: `DELETE`
+- **Endpoint**: `/findMyRestaurant/api/restaurant/:id`
+- **Description**: Deletes a specific restaurant from the database
+- **Response**: `200 OK` with deleted restaurant data
+
+### 9. Delete All Restaurants
+- **Method**: `DELETE`
+- **Endpoint**: `/findMyRestaurant/api/restaurant/`
+- **Description**: Removes all restaurants from the collection
+- **Response**: `200 OK` with deletion confirmation
+
+## 📊 Data Model
+
+### Restaurant Schema
+
+| Field | Type | Required | Default | Description |
+|-------|------|----------|---------|-------------|
+| `name` | String | Yes | - | Restaurant name |
+| `description` | String | Yes | - | Detailed description |
+| `category` | String | Yes | "Miscellaneous" | Cuisine category |
+| `imageURL` | String | Yes | "image URL" | Restaurant image URL |
+| `location` | String | Yes | - | Physical address |
+| `phone` | String | Yes | - | Contact number |
+| `rating` | Number | No | null | Rating (0-5 scale) |
+
+## 🔢 Status Codes
+
+The API uses standard HTTP status codes:
+
+| Code | Status | Description |
+|------|--------|-------------|
+| `200` | **OK** | Request successful, data returned |
+| `404` | **Not Found** | Requested resource not found |
+| `500` | **Internal Server Error** | Invalid syntax or server error |
+
+## 📝 Development Timeline
+
+### Commit 1: Database Connection Setup
+- ✅ MongoDB integration with Mongoose
+- ✅ Server and database configuration files
+- ✅ Request handling with body-parser
+- ✅ Basic Express server setup
+
+### Commit 2: REST API Endpoints - I (Create)
+- ✅ Restaurant schema creation (`restaurant.model.js`)
+- ✅ Controller implementation for CRUD operations
+- ✅ Validation middleware for request validation
+- ✅ Route configuration and integration
+- ✅ Add restaurant functionality with field validation
+
+### Commit 3: REST API Endpoints - II (Read All)
+- ✅ Get all restaurants endpoint
+- ✅ Response handling for empty collections
+- ✅ Error handling with 500 status codes
+
+### Commit 4: REST API Endpoints - III (Advanced Read)
+- ✅ Get restaurant categories
+- ✅ Filter restaurants by category
+- ✅ Get restaurant by ID with 404 handling
+- ✅ Filter restaurants by minimum rating
+- ✅ Query operators (`$gte`) for rating comparison
+
+### Commit 5: REST API Endpoints - IV (Update & Delete)
+- ✅ Update restaurant details with validation
+- ✅ Delete single restaurant by ID
+- ✅ Delete all restaurants functionality
+- ✅ Pre-deletion response preparation
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request. For major changes:
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 👤 Author
+
+**Durgesh Kumar**
+- GitHub: [@durgesh137](https://github.com/durgesh137)
+- Repository: [Find-My-Restaurant](https://github.com/durgesh137/Find-My-Restaurant)
+
+## 📄 License
+
+This project is licensed under the ISC License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+**Built with ❤️ using Node.js, Express, and MongoDB**
+
